@@ -392,9 +392,9 @@ static void usbd_intr(usbd_device *udev)
 	nvic_enable_irq(__usb_irq);
 }
 
-void usb_init()
+static void usb_init(void)
 {
-	static usbd_device * udev;
+	usbd_device *udev;
 
 	udev = usbd_init(&__usb_driver, &dev, configs,
 			 usb_strings, sizeof(usb_strings)/sizeof(usb_strings[0]),
@@ -541,6 +541,8 @@ static err_t ecmif_init(struct netif *iface)
 		       BGRT_PROC_STACK_SIZE, DEFAULT_THREAD_PRIO);
 
 	netif_set_up(iface);
+
+	usb_init();
 
 	return ERR_OK;
 }

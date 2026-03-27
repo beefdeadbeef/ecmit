@@ -15,7 +15,6 @@
 #include "common.h"
 
 extern void ecm_init(void *);
-extern void usb_init(void);
 
 #define LISTEN_PORT	7
 #define WORKERS_MAX	2
@@ -200,8 +199,6 @@ int main()
 	gpio_set_mode(GPIOC, GPIO_MODE_OUTPUT_2_MHZ,
 		      GPIO_CNF_OUTPUT_PUSHPULL,
 		      GPIO13);				/* PC13 LED */
-
-	usb_init();
 
 	idle_stack = alloca(BGRT_PROC_STACK_SIZE * sizeof(bgrt_stack_t));
 	bgrt_proc_init_cs(&idle_proc, &idle, &idle_cb, &idle_cb,
