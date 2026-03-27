@@ -178,12 +178,12 @@ int main()
 	rcc_periph_clock_enable(RCC_GPIOB);
 	rcc_periph_clock_enable(RCC_GPIOC);
 	rcc_set_hsi_div(RCC_CFGR3_HSIDIV_NODIV);
-        rcc_set_hsi_sclk(RCC_CFGR5_HSI_SCLK_HSIDIV);
-        rcc_set_usb_clock_source(RCC_HSI);
-        rcc_periph_clock_enable(RCC_USB);
-        rcc_usb_alt_pma_enable();
-        rcc_usb_alt_isr_enable();
-        crs_autotrim_usb_enable();
+	rcc_set_hsi_sclk(RCC_CFGR5_HSI_SCLK_HSIDIV);
+	rcc_set_usb_clock_source(RCC_HSI);
+	rcc_periph_clock_enable(RCC_USB);
+	rcc_usb_alt_pma_enable();
+	rcc_usb_alt_isr_enable();
+	crs_autotrim_usb_enable();
 
 	systick_set_clocksource(STK_CSR_CLKSOURCE_AHB);
 	systick_set_reload(rcc_ahb_frequency / 1000);
@@ -197,7 +197,7 @@ int main()
 	gpio_set_mode(GPIOA, GPIO_MODE_OUTPUT_50_MHZ,
 		      GPIO_CNF_OUTPUT_ALTFN_PUSHPULL,
 		      GPIO11|GPIO12);                   /* USBFS */
-        gpio_set_mode(GPIOC, GPIO_MODE_OUTPUT_2_MHZ,
+	gpio_set_mode(GPIOC, GPIO_MODE_OUTPUT_2_MHZ,
 		      GPIO_CNF_OUTPUT_PUSHPULL,
 		      GPIO13);				/* PC13 LED */
 
