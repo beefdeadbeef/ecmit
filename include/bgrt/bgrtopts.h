@@ -1,0 +1,11 @@
+#ifndef BGRT_OPTIONS_H
+#define BGRT_OPTIONS_H
+
+#define BGRT_PROC_STACK_SIZE 128
+
+#define BGRT_KERNEL_PREEMPT()
+
+#define BGRT_CONFIG_HARD_RT
+#define BGRT_CONFIG_USE_VIC
+
+#endif
